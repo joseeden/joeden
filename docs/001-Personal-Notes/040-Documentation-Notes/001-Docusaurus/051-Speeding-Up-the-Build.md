@@ -137,7 +137,7 @@ The first change was enabling Docusaurus Faster.
     ```ts
     future: {
       v4: true,
-      experimental_faster: true,
+      faster: true,
     },
     ```
 
@@ -166,13 +166,13 @@ Some plugins may not work well with Rspack, so these are worth checking:
 
 ## Troubleshooting
 
-If the build fails after enabling `v4: true`, the cause may be the other v4 behaviors and not Faster. Set `v4: false` and keep only `experimental_faster: true` to separate the two.
+If the build fails after enabling `v4: true`, the cause may be the other v4 behaviors and not Faster. Set `v4: false` and keep only `faster: true` to separate the two.
 
 If a plugin is not compatible with Rspack, turn on only the parts of Faster that work by using the object form:
 
 ```ts
 future: {
-  experimental_faster: {
+  faster: {
     swcJsLoader: true,
     lightningCssMinimizer: true,
     mdxCrossCompilerCache: true,

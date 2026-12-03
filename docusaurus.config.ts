@@ -19,7 +19,7 @@ const config: Config = {
   },
   future: {
     v4: true, // opt in to Docusaurus v4 behaviors early
-    experimental_faster: true, // rspack, SWC, lightningcss, etc. via @docusaurus/faster
+    faster: true, // rspack, SWC, lightningcss, etc. via @docusaurus/faster
   },
 
   onBrokenLinks: "throw", /* throw | warn | ignore */
