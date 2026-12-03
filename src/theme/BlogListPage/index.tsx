@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {translate} from '@docusaurus/Translate';
 import CategoryFilters from '../../components/CategoryFilters';
 import WritingsList from '../../components/WritingsList';
@@ -25,6 +25,8 @@ type BlogListPageProps = {
   items?: BlogListItem[];
 };
 
+const FILTER_STORAGE_KEY = 'writings:selectedCategories';
+
 const getCategories = () => [
   {id: 'my-life', label: translate({id: 'writings.category.myLife', message: 'My Life'}), tags: ['personal', 'runs']},
   {id: 'book-reviews', label: translate({id: 'writings.category.books', message: 'Book Reviews'}), tags: ['books']},
@@ -42,7 +44,32 @@ function sortByDateDesc(items: BlogListItem[]): BlogListItem[] {
 
 export default function BlogListPage({ metadata, items = [] }: BlogListPageProps): JSX.Element {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [restored, setRestored] = useState(false);
   const categories = getCategories();
+
+  // Restore the saved filter after mount so SSR and hydration stay consistent.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.sessionStorage.getItem(FILTER_STORAGE_KEY) ?? '[]');
+      const validIds = getCategories().map(({id}) => id);
+      if (Array.isArray(saved)) {
+        setSelectedCategories(saved.filter((id) => validIds.includes(id)));
+      }
+    } catch {
+      // Storage unavailable or invalid; fall back to no filter.
+    }
+    setRestored(true);
+  }, []);
+
+  // Save only after restoring, so the initial empty state never overwrites it.
+  useEffect(() => {
+    if (!restored) return;
+    try {
+      window.sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(selectedCategories));
+    } catch {
+      // Ignore storage errors.
+    }
+  }, [selectedCategories, restored]);
   const title = translate({id: 'writings.title', message: 'Writings'});
   const selectedTags = new Set(categories
     .filter(({id}) => selectedCategories.includes(id))
