@@ -180,3 +180,32 @@ future: {
   },
 },
 ```
+
+
+### Lockfile Out of Sync in CI
+
+After the change was pushed, the workflow failed at the `npm ci` step:
+
+```text
+npm error `npm ci` can only install packages when your package.json and package-lock.json
+npm error or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install`
+npm error Missing: @docusaurus/faster@3.10.1 from lock file
+```
+
+The package was added to `package.json`, but `package-lock.json` was not regenerated. Since `npm ci` only installs what the lockfile lists, it stopped right away.
+
+The long list of `ERESOLVE overriding peer dependency` warnings above the error is not the cause. They come from `@datalayer/jupyter-docusaurus-plugin`, which depends on Docusaurus 2.4.3 and React 17 peers, and they were already there before this change.
+
+To fix it:
+
+1. Run `npm install` in the repo root.
+2. Confirm that `package-lock.json` now includes `@docusaurus/faster`.
+3. Commit and push both files:
+
+    ```bash
+    git add package.json package-lock.json
+    git commit -m "Update lockfile for Docusaurus Faster"
+    git push
+    ```
+
+**Note**: If `npm install` fails with real peer dependency errors, use `npm install --legacy-peer-deps`, and add the same flag to the `npm ci` step in the workflow.
