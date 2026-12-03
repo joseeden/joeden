@@ -18,7 +18,7 @@ const config: Config = {
     reactionsApiUrl: process.env.REACTIONS_API_URL || "",
   },
   future: {
-    v4: true, // opt in to Docusaurus v4 behaviors early
+    // v4 flag is off: it disables HTML comments (<!-- -->) in .md files, which many docs use.
     // Rspack is off because @datalayer/jupyter-docusaurus-plugin uses webpack.DefinePlugin directly.
     faster: {
       swcJsLoader: true,
@@ -27,7 +27,6 @@ const config: Config = {
       lightningCssMinimizer: true,
       mdxCrossCompilerCache: true,
       rspackBundler: false,
-      rspackPersistentCache: false, // v4 turns this on, but it requires rspackBundler
     },
   },
 
