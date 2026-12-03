@@ -156,6 +156,51 @@ The first change was enabling Docusaurus Faster.
 4. Commit the updated `package-lock.json`, since CI uses `npm ci` and fails when the lockfile is out of sync.
 
 
+## Caching the Spanish Build
+
+The site has two locales, and Docusaurus builds both on every run. Only 66 files are translated, so most Spanish pages are just English fallbacks that get compiled again for nothing.
+
+The workflow in `.github/workflows/deploy.yaml` now caches the built Spanish site and reuses it.
+
+1. A cache step restores `.es-build`. The key is a hash of `i18n/**`, `docusaurus.config.ts`, and `package-lock.json`.
+2. On a **cache miss**, the workflow runs the full build and saves `build/es` into the cache.
+3. On a **cache hit**, the workflow builds only English and copies the cached Spanish output back into `build/es`.
+
+```yaml
+- name: Restore Spanish build cache
+  id: es-cache
+  uses: actions/cache@v4
+  with:
+    path: .es-build
+    key: es-build-${{ hashFiles('i18n/**', 'docusaurus.config.ts', 'package-lock.json') }}
+
+- name: Build website (all locales)
+  if: steps.es-cache.outputs.cache-hit != 'true'
+  run: |
+    npm run build
+    rm -rf .es-build
+    cp -r build/es .es-build
+
+- name: Build website (English only)
+  if: steps.es-cache.outputs.cache-hit == 'true'
+  run: |
+    npm run build -- --locale en
+    cp -r .es-build build/es
+```
+
+GitHub Pages deploys the whole `build` folder. Because of that, the cached Spanish output has to be copied back, or the `/es` pages would disappear from the live site.
+
+The config file and the lockfile are part of the key on purpose. A Docusaurus upgrade or a config change then rebuilds Spanish as well.
+
+:::warning
+
+Untranslated Spanish pages can go stale. They are English fallbacks, so they keep the cached content until a file in `i18n/**` changes. A scheduled weekly run that clears the cache would fix this if it matters.
+
+:::
+
+**Note**: GitHub removes caches that were not used for 7 days. The next run then does a full build, so nothing breaks and it is only slower.
+
+
 ## Validation
 
 1. Run `npm run build` locally and compare the time against the old build.

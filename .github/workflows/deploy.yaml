@@ -22,10 +22,31 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-      - name: Build website
+      # The Spanish build is cached and reused. It is rebuilt only when
+      # i18n/**, the Docusaurus config, or the lockfile changes.
+      - name: Restore Spanish build cache
+        id: es-cache
+        uses: actions/cache@v4
+        with:
+          path: .es-build
+          key: es-build-${{ hashFiles('i18n/**', 'docusaurus.config.ts', 'package-lock.json') }}
+
+      - name: Build website (all locales)
+        if: steps.es-cache.outputs.cache-hit != 'true'
         env:
           REACTIONS_API_URL: ${{ vars.REACTIONS_API_URL }}
-        run: npm run build
+        run: |
+          npm run build
+          rm -rf .es-build
+          cp -r build/es .es-build
+
+      - name: Build website (English only)
+        if: steps.es-cache.outputs.cache-hit == 'true'
+        env:
+          REACTIONS_API_URL: ${{ vars.REACTIONS_API_URL }}
+        run: |
+          npm run build -- --locale en
+          cp -r .es-build build/es
 
       - name: Upload Build Artifact
         uses: actions/upload-pages-artifact@v3
