@@ -201,6 +201,38 @@ Untranslated Spanish pages can go stale. They are English fallbacks, so they kee
 **Note**: GitHub removes caches that were not used for 7 days. The next run then does a full build, so nothing breaks and it is only slower.
 
 
+## Caching the Build Files
+
+Docusaurus keeps compiled files in `node_modules/.cache` and `.docusaurus`. A fresh runner starts with neither, so every run compiles everything from scratch.
+
+The workflow now caches both folders with `actions/cache`:
+
+```yaml
+- name: Cache Docusaurus build files
+  uses: actions/cache@v4
+  with:
+    path: |
+      node_modules/.cache
+      .docusaurus
+    key: docusaurus-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+    restore-keys: |
+      docusaurus-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      docusaurus-${{ runner.os }}-
+```
+
+Here is how the key works:
+
+- **The key ends with the commit SHA.** It is new on every run, so a new cache is saved each time.
+- **`restore-keys` finds the latest older cache.** The first prefix prefers one with the same lockfile, and the second is a fallback.
+- **The lockfile hash is in the prefix.** After a dependency change, the old cache is still used as a fallback, and the build refreshes it.
+
+The step must come after `npm ci`, because `npm ci` deletes `node_modules` and would remove a cache restored before it.
+
+**Note**: The `.docusaurus` folder is regenerated on each build, so most of the gain comes from `node_modules/.cache`. It is cached anyway because it is cheap and harmless.
+
+The `fetch-depth: 0` setting in the checkout step stays as it is. Docusaurus needs the full history for `showLastUpdateTime`, which shows the last updated date on each doc. Remove both if the dates are not needed, and the checkout becomes much faster.
+
+
 ## Validation
 
 1. Run `npm run build` locally and compare the time against the old build.
