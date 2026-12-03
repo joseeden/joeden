@@ -1,0 +1,182 @@
+---
+title: "Speeding Up the Docusaurus Build"
+description: "Why the joseeden.com build takes around 30 minutes and how to shorten it"
+slug: speeding-up-docusaurus-build
+tags:
+  - Docusaurus
+  - Github Actions
+sidebar_position: 51
+---
+
+
+## Overview
+
+The GitHub Actions workflow that deploys joseeden.com takes around 17 to 27 minutes per run. That is long for a simple content update.
+
+This page covers why the build is slow, what can be done about it, and what was changed first.
+
+
+## The Issue
+
+Every push to `master` runs the **Deploy to GitHub Pages** workflow. Most runs finish between 17 and 27 minutes, and some go past that.
+
+The workflow has two jobs:
+
+1. **Build**, which checks out the repo, runs `npm ci`, and runs `npm run build`.
+2. **Deploy**, which uploads the `build` folder as a Pages artifact and publishes it.
+
+The goal is to bring the total down to around 10 minutes or less.
+
+
+## Why It Takes So Long
+
+The slowness comes from a few things that add up.
+
+### 1. The Site Is Built Twice
+
+The config in `docusaurus.config.ts` sets two locales:
+
+```ts
+i18n: {
+  defaultLocale: "en",
+  locales: ["en", "es"],
+}
+```
+
+Docusaurus builds every locale in full. Pages that are not translated fall back to the English content, so they still get compiled again.
+
+The repo has about 1,750 doc pages and 240 files in `writings`, but only 66 files in `i18n/es`. Even so, roughly 2,000 pages are compiled once for each locale.
+
+### 2. The Output Is Very Large
+
+The static files are heavy:
+
+| Folder         | Size    | Notes                                  |
+| -------------- | ------- | -------------------------------------- |
+| `static/gif`   | 964 MB  | 214 GIF files                          |
+| `static/img`   | 670 MB  | Mostly PNG files, about 5,600 in total |
+| `assets`       | 366 MB  | Images used by components              |
+| `static` total | 1.6 GB  | Copied into `build` for each locale    |
+
+All of this gets copied into the build output, compressed into a Pages artifact, uploaded, and then deployed. Handling a multi-GB artifact likely takes several minutes on its own.
+
+### 3. Full Git History Is Fetched
+
+The workflow uses `fetch-depth: 0` because `showLastUpdateTime: true` needs the commit history. The git pack is about 3.3 GB with roughly 4,300 commits.
+
+This makes checkout slower, and Docusaurus also runs `git log` for each of the 1,750 docs.
+
+### 4. Smaller Factors
+
+- The Jupyter plugin and the ideal-image plugin add some build time.
+- Broken link checking runs because `onBrokenLinks` is set to `throw`.
+- There is no webpack or Docusaurus cache between runs.
+
+**Note**: The `npm ci` step is already cached through `setup-node`, so it is not a big factor.
+
+
+## Recommendations
+
+These are ordered from the biggest expected gain to the smallest.
+
+| #   | Change                              | Expected gain                                      |
+| --- | ----------------------------------- | -------------------------------------------------- |
+| 1   | Move heavy media out of the repo    | 5 to 10 minutes on artifact, upload, and deploy    |
+| 2   | Enable Docusaurus Faster            | 2x to 3x faster compile, about 5 to 10 minutes     |
+| 3   | Build only `en` on most deploys     | Cuts the build roughly in half                     |
+| 4   | Cache the build                     | A few minutes                                      |
+| 5   | Add `paths-ignore` to the workflow  | Skips runs that do not change the site             |
+
+### Move Heavy Media Out of the Repo
+
+Host the GIFs and large PNGs on a CDN or object storage such as Cloudflare R2 or S3, or in a separate assets repo, and reference them by URL.
+
+It also helps to convert GIFs to MP4 or WebM, and PNGs to WebP or AVIF. This shrinks the site output and the repo at the same time.
+
+### Enable Docusaurus Faster
+
+`@docusaurus/faster` swaps the slow parts of the build for faster tools, which are Rspack, SWC, and Lightning CSS.
+
+### Build Only English on Most Deploys
+
+Run `docusaurus build --locale en` in CI and build `es` only when files in `i18n/**` change. Pages deploys the whole artifact, so this needs a cached `es` output that gets merged back in.
+
+### Cache the Build
+
+Use `actions/cache` for `node_modules/.cache` and `.docusaurus`. The `fetch-depth: 0` setting is only needed if the last updated time is kept.
+
+### Skip Unneeded Runs
+
+Use `paths-ignore` so changes to files like `README.md`, `AGENTS.md`, or `backend/**` do not trigger a deploy.
+
+
+## Can It Reach 10 Minutes?
+
+It is likely, but it needs more than one change. These are rough estimates:
+
+- Docusaurus Faster and caching alone should land around 12 to 15 minutes.
+- Adding the media move should bring it down to about 6 to 10 minutes.
+
+Before changing more, it helps to time each step in a workflow run, which are checkout, install, build, upload, and deploy. That shows how much each fix will really save.
+
+
+## What Was Changed First
+
+The first change was enabling Docusaurus Faster.
+
+1. Add the package to `package.json`:
+
+    ```json
+    "@docusaurus/faster": "3.10.1"
+    ```
+
+    The version is pinned because it must match the installed `@docusaurus/core` version.
+
+2. Add the `future` flags in `docusaurus.config.ts`:
+
+    ```ts
+    future: {
+      v4: true,
+      experimental_faster: true,
+    },
+    ```
+
+3. Install the package and update the lockfile:
+
+    ```bash
+    npm install
+    ```
+
+4. Commit the updated `package-lock.json`, since CI uses `npm ci` and fails when the lockfile is out of sync.
+
+
+## Validation
+
+1. Run `npm run build` locally and compare the time against the old build.
+2. Run `npm run serve` and check that the pages, images, and styles still load.
+3. Push the change and compare the workflow duration against earlier runs.
+
+Some plugins may not work well with Rspack, so these are worth checking:
+
+- `@datalayer/jupyter-docusaurus-plugin`
+- `@docusaurus/plugin-ideal-image`
+- `docusaurus-plugin-sass`
+- The `streamPolyfill` plugin in the config
+
+
+## Troubleshooting
+
+If the build fails after enabling `v4: true`, the cause may be the other v4 behaviors and not Faster. Set `v4: false` and keep only `experimental_faster: true` to separate the two.
+
+If a plugin is not compatible with Rspack, turn on only the parts of Faster that work by using the object form:
+
+```ts
+future: {
+  experimental_faster: {
+    swcJsLoader: true,
+    lightningCssMinimizer: true,
+    mdxCrossCompilerCache: true,
+    rspackBundler: false,
+  },
+},
+```

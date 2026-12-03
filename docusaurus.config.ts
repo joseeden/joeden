@@ -17,6 +17,11 @@ const config: Config = {
     // Public API URL only. Database credentials must remain in the backend.
     reactionsApiUrl: process.env.REACTIONS_API_URL || "",
   },
+  future: {
+    v4: true, // opt in to Docusaurus v4 behaviors early
+    experimental_faster: true, // rspack, SWC, lightningcss, etc. via @docusaurus/faster
+  },
+
   onBrokenLinks: "throw", /* throw | warn | ignore */
   onBrokenMarkdownLinks: "throw", /* throw | warn | ignore */
 
