@@ -18,27 +18,31 @@ hola:
   label: 100daysofcode
   permalink: /100daysofcode
   description: 100daysofcode tag description
-technical:
-  label: technical
+Technical:
+  label: Technical
   permalink: /technical
-  description: technical tag description
-personal:
-  label: personal
+  description: Technical tag description
+Personal:
+  label: Personal
   permalink: /personal
-  description: personal tag description  
-books:
-  label: books
+  description: Personal tag description  
+Books:
+  label: Books
   permalink: /books
-  description: books tag description  
-arts:
-  label: arts
+  description: Books tag description  
+Arts:
+  label: Arts
   permalink: /arts
-  description: arts tag description    
-sketches:
-  label: sketches
+  description: Arts tag description    
+Sketches:
+  label: Sketches
   permalink: /sketches
-  description: sketches tag description  
-running:
-  label: running
+  description: Sketches tag description  
+Running:
+  label: Running
   permalink: /running
-  description: running tag description
+  description: Running tag description
+Reflections:
+  label: Reflections
+  permalink: /reflections
+  description: Reflections tag description

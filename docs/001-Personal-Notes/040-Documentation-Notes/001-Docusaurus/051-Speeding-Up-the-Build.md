@@ -132,12 +132,18 @@ The first change was enabling Docusaurus Faster.
 
     The version is pinned because it must match the installed `@docusaurus/core` version.
 
-2. Add the `future` flags in `docusaurus.config.ts`:
+2. Add the `future` flags in `docusaurus.config.ts`. This is the final working setup, and the reasons for each choice are in the Troubleshooting section:
 
     ```ts
     future: {
-      v4: true,
-      faster: true,
+      faster: {
+        swcJsLoader: true,
+        swcJsMinimizer: true,
+        swcHtmlMinimizer: true,
+        lightningCssMinimizer: true,
+        mdxCrossCompilerCache: true,
+        rspackBundler: false,
+      },
     },
     ```
 
@@ -166,20 +172,15 @@ Some plugins may not work well with Rspack, so these are worth checking:
 
 ## Troubleshooting
 
-If the build fails after enabling `v4: true`, the cause may be the other v4 behaviors and not Faster. Set `v4: false` and keep only `faster: true` to separate the two.
+Enabling Faster hit five errors in CI, one after another. Each one is covered below in the order it happened.
 
-If a plugin is not compatible with Rspack, turn on only the parts of Faster that work by using the object form:
-
-```ts
-future: {
-  faster: {
-    swcJsLoader: true,
-    lightningCssMinimizer: true,
-    mdxCrossCompilerCache: true,
-    rspackBundler: false,
-  },
-},
-```
+| # | Error                                                 | Cause                                          | Fix                                              |
+| - | ----------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------ |
+| 1 | `Missing: @docusaurus/faster from lock file`          | The lockfile was not regenerated               | Run `npm install` and commit `package-lock.json` |
+| 2 | `experimental_faster has been renamed`                | The config key changed in Docusaurus 3.10      | Use `future.faster`                              |
+| 3 | `Cannot read properties of undefined (reading 'set')` | The Jupyter plugin uses `webpack.DefinePlugin` | Set `rspackBundler: false`                       |
+| 4 | `requires the flag rspackBundler`                     | The `v4` flag turns on `rspackPersistentCache` | Remove `v4: true`                                |
+| 5 | `Unexpected character '!' before name`                | The `v4` flag breaks HTML comments in Markdown | Remove `v4: true`                                |
 
 
 ### Lockfile Out of Sync in CI
@@ -209,3 +210,84 @@ To fix it:
     ```
 
 **Note**: If `npm install` fails with real peer dependency errors, use `npm install --legacy-peer-deps`, and add the same flag to the `npm ci` step in the workflow.
+
+
+### Renamed Config Key
+
+The next run failed during config validation:
+
+```text
+[ERROR] Error: The Docusaurus config `future.experimental_faster` has been
+renamed to `future.faster`. Please update your Docusaurus config.
+```
+
+In Docusaurus 3.10, `experimental_faster` became `faster`. The old name was used by mistake, so the fix was to rename the key in `docusaurus.config.ts`.
+
+
+### Rspack and the Jupyter Plugin
+
+With `faster: true`, the build started but crashed in the `en` locale:
+
+```text
+[ERROR] Error: × TypeError: Cannot read properties of undefined (reading 'set')
+  │     at node_modules/webpack/lib/DefinePlugin.js:418:37
+  │     at node_modules/@rspack/core/dist/index.js:10438:29
+```
+
+Rspack replaces webpack as the bundler. However, `@datalayer/jupyter-docusaurus-plugin` still calls `new webpack.DefinePlugin(...)` from the real `webpack` package in `lib/index.js`. Rspack cannot run that plugin, so the build failed.
+
+The fix was to turn Rspack off and keep the other parts of Faster, which are SWC, Lightning CSS, and the MDX cache:
+
+```ts
+future: {
+  faster: {
+    swcJsLoader: true,
+    swcJsMinimizer: true,
+    swcHtmlMinimizer: true,
+    lightningCssMinimizer: true,
+    mdxCrossCompilerCache: true,
+    rspackBundler: false,
+  },
+},
+```
+
+**Note**: Rspack gives the biggest speedup, so the gain is smaller without it. Rspack can be turned back on if the Jupyter plugin is removed.
+
+
+### Persistent Cache Needs Rspack
+
+After Rspack was turned off, config validation failed again:
+
+```text
+[ERROR] Error: Docusaurus config flag `future.faster.rspackPersistentCache`
+requires the flag `future.faster.rspackBundler` to be turned on.
+```
+
+The `v4: true` flag turns on `rspackPersistentCache` by default, but that option only works with Rspack. Setting `rspackPersistentCache: false` would work around it, but the next error showed that `v4` was a bigger problem.
+
+
+### HTML Comments Fail in MDX
+
+Once the config was valid, the build failed on many docs with the same MDX error:
+
+```text
+[ERROR] Client bundle compiled with errors therefore further build is impossible.
+Error: MDX compilation failed for file ".../docs/005-Linux/002-RHCSA-Practice/Practice-Test-01.md"
+Cause: Unexpected character `!` (U+0021) before name, expected a character that can start a name
+(note: to create a comment in MDX, use `{/* text */}`)
+```
+
+The failing lines look like this:
+
+```md
+<!-- ![](/img/docs/notes-sidebars-edit-both.png) -->
+<!-- ***************************************************** -->
+```
+
+Docusaurus supports HTML comments in Markdown through its MDX 1 compatibility mode. The `v4: true` flag turns that off, and MDX itself does not accept `<!-- -->`. About 144 files in `docs` and `writings` use these comments, so many pages failed at once.
+
+The fix was to remove `v4: true` from the config. That also removed the need for `rspackPersistentCache: false`.
+
+The other option was to convert all the comments to `{/* */}`, but that means editing 144 files and gives no speed benefit.
+
+**Note**: Do not enable `future.v4` on this site until the HTML comments are converted.
