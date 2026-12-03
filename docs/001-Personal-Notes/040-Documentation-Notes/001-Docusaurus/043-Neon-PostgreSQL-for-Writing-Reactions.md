@@ -200,7 +200,7 @@ backend/reactions/
 
     This will return an authentication URL and may automatically open a browser tab. Sign in and authorize the Neon CLI to access your Neon account.
 
-    ::info 
+    :::info
 
     This command can select the project's default branch, such as `main`, without asking you to choose a branch. 
 
