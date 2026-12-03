@@ -19,7 +19,15 @@ const config: Config = {
   },
   future: {
     v4: true, // opt in to Docusaurus v4 behaviors early
-    faster: true, // rspack, SWC, lightningcss, etc. via @docusaurus/faster
+    // Rspack is off because @datalayer/jupyter-docusaurus-plugin uses webpack.DefinePlugin directly.
+    faster: {
+      swcJsLoader: true,
+      swcJsMinimizer: true,
+      swcHtmlMinimizer: true,
+      lightningCssMinimizer: true,
+      mdxCrossCompilerCache: true,
+      rspackBundler: false,
+    },
   },
 
   onBrokenLinks: "throw", /* throw | warn | ignore */
