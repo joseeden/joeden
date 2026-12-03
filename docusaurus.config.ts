@@ -27,6 +27,7 @@ const config: Config = {
       lightningCssMinimizer: true,
       mdxCrossCompilerCache: true,
       rspackBundler: false,
+      rspackPersistentCache: false, // v4 turns this on, but it requires rspackBundler
     },
   },
 
