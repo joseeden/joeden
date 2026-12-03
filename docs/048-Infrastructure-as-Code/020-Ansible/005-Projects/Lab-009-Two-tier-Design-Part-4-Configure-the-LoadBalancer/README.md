@@ -121,7 +121,7 @@ The next step would now be is to upload the Jinja file (j2) to the loadbalancer.
 >   - *Proxy error*
 >   - *(13)Permission denied: AH00957: HTTP: attempt to connect to failed*
 
-> *I've documented the steps I took for this errors in the [Errors Encountered](#errors-encountered) section.*
+> *I've documented the steps I took for this errors in the [Errors Encountered](/docs/048-Infrastructure-as-Code/020-Ansible/070-Advanced-Operations/020-Configuration-Errors-and-References.md#errors-encountered) section.*
 
 After resolving the errors and running the playbook for the sixth or seventh time, it now succeeded.
 ![](/img/docs/accferrorresolved1.png)

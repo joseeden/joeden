@@ -51,7 +51,7 @@ $ ansible-playbook playbooks/package-update.yml
 
 ![](/img/docs/accf-lab6-1.png)
 
-Notice that when our playbook fails, it creates a duplicate file appended with *retry*. This is Ansible's way of telling us that the run wasn't succesful. This means that for every failed run, it will create duplicate files which could accumulate quickly. This can be disabled though the ansible.cfg file, which is discussed in the [Adding more on the ansible.cfg](#adding-more-on-the-ansiblecfg) section.
+Notice that when our playbook fails, it creates a duplicate file appended with *retry*. This is Ansible's way of telling us that the run wasn't succesful. This means that for every failed run, it will create duplicate files which could accumulate quickly. This can be disabled though the ansible.cfg file, which is discussed in the [Adding more on the ansible.cfg](/docs/048-Infrastructure-as-Code/020-Ansible/070-Advanced-Operations/020-Configuration-Errors-and-References.md#adding-more-on-the-ansiblecfg) section.
 
 ![](/img/docs/accfretry.png)
 

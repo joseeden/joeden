@@ -148,7 +148,7 @@ inventory = ~/proj-ansible/one/inventories/edendev.inv
 remote_user = eden
 ```
 
-We'll be editing and adding more variables in this config file as we proceed through the rest of the labs. To check the final ansible.cfg file, you can proceed to the [Adding more on the ansible.cfg](#adding-more-on-the-ansiblecfg) section.
+We'll be editing and adding more variables in this config file as we proceed through the rest of the labs. To check the final ansible.cfg file, you can proceed to the [Adding more on the ansible.cfg](/docs/048-Infrastructure-as-Code/020-Ansible/070-Advanced-Operations/020-Configuration-Errors-and-References.md#adding-more-on-the-ansiblecfg) section.
 
 
 If we try to list the hosts again without the '-i' parameter,
