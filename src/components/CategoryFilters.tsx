@@ -4,12 +4,13 @@ import styles from './CategoryFilters.module.scss';
 
 type Category = {id: string; label: string};
 
-export default function CategoryFilters({categories, selected, onToggle, onClear, idPrefix}: {
+export default function CategoryFilters({categories, selected, onToggle, onClear, idPrefix, count}: {
   categories: Category[];
   selected: string[];
   onToggle: (id: string) => void;
   onClear: () => void;
   idPrefix: string;
+  count?: number;
 }): JSX.Element {
   return (
     <div className={styles.sidebarContainer} role="group" aria-label={translate({id: 'categoryFilters.label', message: 'Categories'})}>
@@ -31,6 +32,7 @@ export default function CategoryFilters({categories, selected, onToggle, onClear
       </div>
       <button type="button" className={styles.clearAllButton} onClick={onClear}>
         {translate({id: 'categoryFilters.clear', message: 'Clear All'})}
+        {count !== undefined && ` (${count})`}
       </button>
     </div>
   );

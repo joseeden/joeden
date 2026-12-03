@@ -417,6 +417,7 @@ export default function Projects(): JSX.Element {
                   onToggle={handleCategoryToggle}
                   onClear={() => setSelectedCategories([])}
                   idPrefix="projects"
+                  count={filteredProjects.length}
                 />
               </div>
               <div className={styles.rightColumn}>

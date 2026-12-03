@@ -103,6 +103,7 @@ export default function BlogListPage({ metadata, items = [] }: BlogListPageProps
               onToggle={toggleCategory}
               onClear={() => setSelectedCategories([])}
               idPrefix="writings"
+              count={sortedItems.length}
             />
           </div>
           {sortedItems.length > 0

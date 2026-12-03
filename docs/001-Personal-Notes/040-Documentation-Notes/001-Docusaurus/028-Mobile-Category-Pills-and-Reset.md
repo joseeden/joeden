@@ -204,3 +204,41 @@ The button is intentionally plain (meaning it's not a pill button like the categ
 }
 ```
 
+
+## Result Count
+
+The button also shows how many items are currently displayed, for example **Clear All (32)**. This applies to both the Projects page and the Writings page.
+
+With no category selected, the count is the full total. With a category selected, it shows how many items match the filter.
+
+Both pages use the shared `CategoryFilters` component, so the change is a single optional `count` prop.
+
+| File                                 | Change                                                               |
+| ------------------------------------ | -------------------------------------------------------------------- |
+| `src/components/CategoryFilters.tsx` | Added the optional `count` prop and appended it to the button label. |
+| `src/pages/projects.tsx`             | Passes `filteredProjects.length` as `count`.                         |
+| `src/theme/BlogListPage/index.tsx`   | Passes `sortedItems.length` as `count`.                              |
+
+### Component
+
+The count is only rendered when the prop is provided, so other callers are not affected.
+
+```tsx
+<button type="button" className={styles.clearAllButton} onClick={onClear}>
+  {translate({id: 'categoryFilters.clear', message: 'Clear All'})}
+  {count !== undefined && ` (${count})`}
+</button>
+```
+
+### Usage
+
+```tsx
+<CategoryFilters
+  categories={categories}
+  selected={selectedCategories}
+  onToggle={handleCategoryToggle}
+  onClear={() => setSelectedCategories([])}
+  idPrefix="projects"
+  count={filteredProjects.length}
+/>
+```
