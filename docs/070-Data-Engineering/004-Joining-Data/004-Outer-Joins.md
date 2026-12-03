@@ -158,7 +158,7 @@ The **World Economies** database contain the tables below. To limit the number o
 | AFG  | Afghanistan     | Asia         | Southern and Central Asia  | 652090       | 1919       | Afganistan/Afqanestan          | Islamic Emirate                | Kabul         | 69.1761  | 34.5228 |
 | NLD  | Netherlands     | Europe       | Western Europe             | 41526        | 1581       | Nederland                      | Constitutional Monarchy        | Amsterdam     | 4.89095  | 52.3738 |
 | ALB  | Albania         | Europe       | Southern Europe            | 28748        | 1912       | Shqiperia                      | Republic                       | Tirane        | 19.8172  | 41.3317 |
-| DZA  | Algeria         | Africa       | Northern Africa            | 2381740      | 1962       | Al-Jazair/Algerie             | Republic                       | Algiers       | 3.05097  | 36.7397 |
+| DZA  | Algeria         | Africa       | Northern Africa            | 2381740      | 1962       | Al-Jaza'ir/Algerie             | Republic                       | Algiers       | 3.05097  | 36.7397 |
 | ASM  | American Samoa  | Oceania      | Polynesia                  | 199          | null       | Amerika Samoa                  | US Territory                   | Pago Pago     | -170.691 | -14.2846|
 | AND  | Andorra         | Europe       | Southern Europe            | 468          | 1278       | Andorra                        | Parliamentary Coprincipality   | Andorra la Vella | 1.5218 | 42.5075 |
 | AGO  | Angola          | Africa       | Central Africa             | 1246700      | 1975       | Angola                         | Republic                       | Luanda        | 13.242   | -8.81155|
