@@ -76,9 +76,6 @@
   "homepage.experience.intro": {
     "message": "Ingeniero de DevOps especializado en infraestructura en la nube, automatización y sistemas resilientes en entornos de producción a gran escala."
   },
-  "homepage.experience.download": {
-    "message": "Descargar currículum completo"
-  },
   "homepage.skills.label": {
     "message": "Habilidades"
   },
