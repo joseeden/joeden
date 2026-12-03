@@ -30,6 +30,7 @@ const FILTER_STORAGE_KEY = 'writings:selectedCategories';
 const getCategories = () => [
   {id: 'my-life', label: translate({id: 'writings.category.myLife', message: 'My Life'}), tags: ['personal', 'runs']},
   {id: 'book-reviews', label: translate({id: 'writings.category.books', message: 'Book Reviews'}), tags: ['books']},
+  {id: 'running', label: translate({id: 'writings.category.running', message: 'Running'}), tags: ['running']},
   {id: 'arts', label: translate({id: 'writings.category.arts', message: 'Arts'}), tags: ['arts', 'sketches']},
   {id: 'technical', label: translate({id: 'writings.category.technical', message: 'Technical'}), tags: ['technical', '100daysofcode']},
 ];

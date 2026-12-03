@@ -1,7 +1,7 @@
 ---
 slug: sg-national-day-run
 title: "Singapore National Day Run 2022"
-tags: [Personal]
+tags: [Running]
 date: 2022-08-09
 hide_table_of_contents: true
 ---

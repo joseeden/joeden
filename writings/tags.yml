@@ -38,3 +38,7 @@ sketches:
   label: sketches
   permalink: /sketches
   description: sketches tag description  
+running:
+  label: running
+  permalink: /running
+  description: running tag description

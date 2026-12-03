@@ -152,6 +152,9 @@
   "writings.category.books": {
     "message": "Reseñas de libros"
   },
+  "writings.category.running": {
+    "message": "Correr"
+  },
   "writings.category.arts": {
     "message": "Arte"
   },

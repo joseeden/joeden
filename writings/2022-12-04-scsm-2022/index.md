@@ -1,7 +1,7 @@
 ---
 slug: scsm-2022
 title: "Singapore Marathon 2022"
-tags: [Personal]
+tags: [Running]
 date: 2022-12-04
 hide_table_of_contents: true
 ---
