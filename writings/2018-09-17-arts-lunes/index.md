@@ -1,6 +1,6 @@
 ---
 slug: art-monday
-title: "Sketch: Monday"
+title: "Sketch: Lunes"
 tags: [Arts, Sketches]
 date: 2018-09-17
 hide_table_of_contents: true

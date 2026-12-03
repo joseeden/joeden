@@ -1,6 +1,6 @@
 ---
 slug: art-centuries
-title: "Sketch: Centuries"
+title: "Sketch: Siglo"
 tags: [Arts, Sketches]
 date: 2018-09-18
 hide_table_of_contents: true
