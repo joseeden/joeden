@@ -2,19 +2,13 @@ I woke up with that fucking song playing in my head again.
 
 It had been four days.
 
-At first, I didn't really mind it. It was a nice song, even if it was in a language I barely understood. You'd think that would make it easier to ignore, but for some stupid reason, it did the opposite. I wanted to understand it.
-
-So I started learning it.
+At first, I didn't really mind it. It was a nice song, even if it was in a language I barely understood. You'd think that would make it easier to ignore, but for some stupid reason, it did the opposite. I wanted to understand it. So I started learning it.
 
 Not entirely because of the song, or at least, that's what I kept telling myself.
 
 Learning Spanish had been on my imaginary list of things I'd get around to doing someday.
 
-Learn another language. 
-
-Travel more. 
-
-Run consistently. 
+Learn another language. Travel more. Run consistently. 
 
 Become one of those people who folds their clothes immediately after doing laundry.
 
@@ -32,17 +26,13 @@ And then, for reasons that are probably better left unexplained, I decided I nee
 
 I tried working that morning, but I couldn't really concentrate. I tried watching something, ate something, scrolled through whatever was on my phone, and basically did everything except what I was supposed to be doing.
 
-At some point, I opened Spotify.
+At some point, I opened Spotify. There it was. The song.
 
-There it was. The song.
-
-I stared at it for a few seconds and told myself not to play it. Then I played it anyway.
+I stared at it for a few seconds and told myself not to play it. Then I played it anyway. 
 
 Fuckin hell.
 
-I listened for a while before stopping it about halfway through. That had become one of my strange little rules. If I couldn't stop myself from playing the song, at least I wouldn't finish it.
-
-I'm not sure what exactly that was supposed to accomplish.
+I listened for a while before stopping it about halfway through. That had become one of my strange little rules. If I couldn't stop myself from playing the song, at least I wouldn't finish it. I'm not sure what exactly that was supposed to accomplish.
 
 Maybe stopping halfway somehow counted as progress. Maybe I was trying to prove to myself that I still had some control over it.
 
@@ -50,11 +40,7 @@ Either way, a few minutes after closing Spotify, the song started playing in my 
 
 Fuckin hell.
 
-So at around 11:00 AM, I grabbed my bike.
-
-I didn't have a destination, which is generally a terrible way to begin what would turn into an entire day on a bike. I just knew I wanted to go somewhere. 
-
-Anywhere, really.
+So at around 11:00 AM, I grabbed my bike. I didn't have a destination, which is generally a terrible way to begin what would turn into an entire day on a bike. I just knew I wanted to go somewhere. Anywhere, really.
 
 There's something useful about cycling when your brain refuses to shut up. After a while, your body becomes too occupied with keeping you alive to entertain whatever nonsense is happening inside your head.
 
@@ -70,11 +56,7 @@ Don't hit the old man.
 
 *Why is this guy even walking in the bicycle lane?*
 
-For a while, it worked.
-
-The song disappeared.
-
-So I kept going.
+For a while, it worked. The song disappeared. So I kept going.
 
 I wasn't really keeping track of where I was headed. I started on familiar cycling paths, then took roads I'd only ridden a few times. Before long, I was checking the map because I had no idea where I was going.
 
@@ -86,13 +68,9 @@ I stopped along the way to drink some water and checked my phone. Spotify was st
 
 *Nope.*
 
-I knew exactly what would happen.
+I knew exactly what would happen. Pandora's box could stay closed for another hour.
 
-Pandora's box could stay closed for another hour.
-
-I put the phone back in my pocket and got on the bike.
-
-That one counted as a win.
+I put the phone back in my pocket and got on the bike. That one counted as a win.
 
 By early afternoon, I'd reached the coast. The sea was ridiculously blue that day, and there were families everywhere. 
 
@@ -120,17 +98,13 @@ A stupid joke I'd remembered.
 
 Sometimes absolutely nothing at all.
 
-There didn't even need to be a reason.
-
-The song would simply decide it was time to play again inside my head.
-
-And every time it did, I pedaled a little farther.
+There didn't even need to be a reason. The song would simply decide it was time to play again inside my head. And every time it did, I pedaled a little farther.
 
 Further along the coast, I passed a couple of workers unloading crates of bottled water from a truck. There were dozens of them stacked beside the road.
 
 For some reason, I looked at all those bottles and thought, that's a lot of things to keep sealed.
 
-Hopefully nobody planned on dumping them into the Pacific.
+Hopefully nobody planned on dumping them into the Pacific. 
 
 Anyway.
 
@@ -148,21 +122,13 @@ I don't know.
 
 Maybe that's why I was out there in the first place. A little distance couldn't hurt.
 
-I preferred **detachment**.
+I preferred **detachment**. It sounded healthier. More mature. Very psychological.
 
-It sounded healthier. More mature. Very psychological.
-
-Apparently the way to achieve that was by cycling across the island under the midday sun until my skin started cooking.
-
-Extremely healthy behavior.
-
-So I kept going.
+Apparently the way to achieve that was by cycling across the island under the midday sun until my skin started cooking. 
 
 By late afternoon, I had crossed two towns and was well into another. I don't remember exactly when my legs started complaining. Probably several hours before I finally decided to listen to them.
 
-Around five or six that evening, I finally stopped at a coffee shop.
-
-I needed caffeine. Or sugar. Or intravenous fluids.
+Around five or six that evening, I finally stopped at a coffee shop. I needed caffeine. Or sugar. Or intravenous fluids.
 
 Anything, really.
 
@@ -172,9 +138,7 @@ I ordered one coffee.
 
 While waiting, I moved toward the other end of the counter where drinks were being handed out. I glanced around mostly because I had nothing else to do, and that's when I noticed this giant board hanging on one of the walls.
 
-It was covered in photographs and handwritten notes.
-
-I walked closer.
+It was covered in photographs and handwritten notes. I walked closer.
 
 ![alt text](../../../../writings/2026-09-11-un-cafe-por-favor/image-1.png)
 
@@ -184,9 +148,7 @@ Some were for friends or family. Others were clearly for people they loved.
 
 There were inside jokes that probably meant absolutely nothing to anyone except two people somewhere in the world.
 
-I spent a few minutes reading them.
-
-Near one corner of the board was a small holder with blank pieces of paper in different colors and sizes. There was a marker beside it.
+I spent a few minutes reading them. Near one corner of the board was a small holder with blank pieces of paper in different colors and sizes. There was a marker beside it.
 
 And the song started playing inside my head again.
 
@@ -222,65 +184,43 @@ Across the Pacific?
 
 Eleven time zones, perhaps.
 
-That would be a pretty stupid journey for a cup of coffee.
-
-It would definitely be cold by the time it arrived.
-
-I laughed at the thought.
-
-Then I drank it myself.
+That would be a pretty stupid journey for a cup of coffee. It would definitely be cold by the time it arrived. I laughed at the thought. Then I drank it myself.
 
 ## Roads Ran Out
 
-I could have gone home after that.
-
-Actually, I probably should have.
+I could have gone home after that. Actually, I probably should have.
 
 It was already late afternoon. I'd been cycling for hours, and whatever energy the coffee gave me was mostly being spent convincing my legs that we weren't done yet.
 
-But going home meant stopping. And stopping meant silence.
-
-And silence had been dangerous lately because silence was usually when the song became loudest.
+But going home meant stopping. Stopping meant silence. And silence had been dangerous lately because silence was usually when the song became loudest.
 
 So I got back on the bike.
 
-The afternoon slowly turned into evening. The heat became a little more tolerable, buildings started lighting up, and the crowds changed. People were heading home from work while I was trying to determine how many kilometers were required to achieve emotional enlightenment.
+The afternoon slowly turned into evening. The heat became a little more tolerable, buildings started lighting up, and the crowds changed. People were heading home from work while I was trying to determine how many kilometers were required to achieve emotional enlightenment. 
 
 I still didn't have an answer.
 
-Later, I made an unplanned stop to get something to eat. I remember looking at the menu for longer than necessary.
+Later, I made an unplanned stop to get something to eat. I remember looking at the menu for longer than necessary. One of the sandwiches was from a brand called *Andes*.
 
-One of the sandwiches was from a brand called *Andes*.
+I stared at it for a few seconds longer than anybody reasonably should. Then I ordered something else.
 
-I stared at it for a few seconds longer than anybody reasonably should.
-
-Then I ordered something else.
-
-No particular reason.
+No particular reason. 
 
 Anyway.
 
 I left the shop, got back on my bike, and kept going.
 
-There were moments when I forgot about the song completely. Ten minutes. Twenty minutes. Maybe longer.
-
-Those were the good parts.
+There were moments when I forgot about the song completely. Ten minutes. Twenty minutes. Maybe longer. Those were the good parts.
 
 I'd notice the road, the wind, the lights, the sounds around me. I'd start thinking about work or something I needed to do the next day.
 
-Then I'd realize I hadn't thought about the song.
-
-Which, naturally, made me think about the song.
-
-Brilliant.
+Then I'd realize I hadn't thought about the song. Which, naturally, made me think about the song. *Brilliant*.
 
 I crossed another town.
 
 Then another stretch of road.
 
-By then, my legs had stopped negotiating with me. My calves had been complaining for a while, and I was doing my best to ignore them.
-
-Still, I kept going.
+By then, my calves had been hurting for a while, and I was doing my best to ignore them. Still, I kept going.
 
 I think part of me believed there had to be some magical distance where memory stopped having jurisdiction.
 
@@ -296,21 +236,15 @@ Across an ocean, perhaps.
 
 Turns out, the human brain doesn't give a shit about geography.
 
-By around 9:00 PM, the road finally ran out.
+By around 9:00 PM, the road finally ran out. Not metaphorically. Literally.
 
-Not metaphorically. Literally.
-
-There was nowhere useful left for me to go.
-
-I stood there with the bike for a while, staring ahead.
+There was nowhere useful left for me to go. I stood there with the bike for a while, staring ahead.
 
 *Well, fuck.*
 
 If that road had continued, I honestly think I would've continued too.
 
-Maybe until midnight. Maybe until Saturday. Maybe until Sunday.
-
-Maybe until I accidentally found my way to the Pacific.
+Maybe until midnight. Maybe until Saturday. Maybe until Sunday. Maybe until I accidentally found my way to the Pacific. 
 
 I don't know.
 
@@ -322,19 +256,13 @@ When I finally got home, everything hurt.
 
 My legs hurt. My back hurt. My shoulders hurt. My face hurt. My head hurt. Even parts of my body I didn't know participated in cycling had filed complaints.
 
-I showered, changed clothes, and ended up lying flat on the floor of my room.
-
-Not the bed. The floor.
+I showered, changed clothes, and ended up lying flat on the floor of my room. Not the bed. The floor.
 
 *Don't ask.*
 
-For a while, I just stared at the ceiling.
+For a while, I just stared at the ceiling. The room was quiet. And strangely, so was my head.
 
-The room was quiet.
-
-And strangely, so was my head.
-
-I remember thinking that maybe I'd done it. Maybe it had actually worked.
+I remember thinking that maybe I'd done it. Maybe it had actually worked. 
 
 For several hours during the ride, the song had become quieter. There had even been stretches when I didn't hear it at all.
 
@@ -342,13 +270,9 @@ Maybe tomorrow would be better. Maybe the next day would be better still.
 
 Maybe one day it would just become one of those songs I knew by heart but didn't feel the need to play anymore.
 
-I closed my eyes.
+I closed my eyes. Then the song started playing again.
 
-Then the song started playing again.
-
-Loud. 
-
-Much louder than before.
+Loud. Much louder than before.
 
 Fuckin hell.
 
@@ -356,9 +280,7 @@ It felt like it was coming from everywhere.
 
 The walls. The ceiling. The air-conditioner. Even from underneath the door.
 
-Every stupid little corner of the room seemed to know the melody.
-
-I rolled over.
+Every stupid little corner of the room seemed to know the melody. I rolled over.
 
 Still there.
 
@@ -380,9 +302,7 @@ I decided I'd sleep somewhere else that night.
 
 I packed a few things into a bag, walked outside, and got on a bus. I sat beside the window and watched the city pass by in streaks of white and yellow light.
 
-But the song followed me.
-
-Of course it did.
+But the song followed me. Of course it did.
 
 Somewhere between one bus stop and another, the song became so loud in my head that I finally stopped fighting it.
 
@@ -398,21 +318,13 @@ And then it all came rushing in.
 
 I got sick. Of course I did.
 
-Ten hours cycling under the sun apparently has consequences.
+Ten hours cycling under the sun apparently has consequences. Who knew?
 
-Who knew?
-
-My arms were badly sunburned, my face looked ridiculous, and then came the cough and the flu. For several days, I mostly stayed inside feeling sorry for myself and reconsidering every decision I'd made since approximately birth.
-
-But something strange happened while I was sick.
+My arms were badly sunburned, my face looked ridiculous, and then came the cough and the flu. For several days, I mostly stayed inside feeling sorry for myself and reconsidering every decision I'd made since approximately birth. But something strange happened while I was sick.
 
 The song became quieter.
 
-It was still there when I woke up. Mornings were usually the worst.
-
-There would be those few seconds after opening my eyes when my brain hadn't fully woken up yet. Everything would be quiet.
-
-Then I'd remember.
+It was still there when I woke up. Mornings were usually the worst. There would be those few seconds after opening my eyes when my brain hadn't fully woken up yet. Everything would be quiet. Then I'd remember.
 
 And there it was. The song.
 
@@ -430,19 +342,13 @@ Fine. Start again tomorrow.
 
 After a while, stopping halfway no longer felt like some enormous act of self-control. I could hear the beginning and simply decide I didn't need the rest.
 
-Then, one morning, I didn't play it at all.
+Then, one morning, I didn't play it at all. It wasn't until lunchtime that I noticed the song hadn't played in my head either.
 
-It wasn't until lunchtime that I noticed the song hadn't played in my head either.
-
-Not once.
-
-I laughed.
+Not once. I laughed.
 
 Because naturally, noticing that I hadn't thought about the song immediately made me think about the song.
 
-*Brilliant.*
-
-But something had changed.
+*Brilliant.* But something had changed.
 
 The song felt farther away, like music coming from another apartment. I could still hear it if I stopped and listened closely, but I didn't feel like doing that anymore.
 
@@ -453,21 +359,15 @@ Maybe that was what detachment meant.
 
 ## Still Playing
 
-I got back on the bike a few days later.
-
-Not another ten-hour ride.
+I got back on the bike a few days later. Not another ten-hour ride.
 
 I'm stupid, but apparently capable of limited learning.
 
 My skin was still recovering, so I waited until later in the day. The weather was better, and this time I actually had some idea where I was going.
 
-I put my earphones on and opened Spotify.
+I put my earphones on and opened Spotify. For a second, I saw the song sitting there.
 
-For a second, I saw the song sitting there.
-
-I ignored it and picked something familiar instead. Something safe.
-
-Then I started cycling.
+I ignored it and picked something familiar instead. Something safe. Then I started cycling.
 
 A few songs passed while I rode. Then another. Then another.
 
@@ -475,15 +375,9 @@ I wasn't really paying attention to what Spotify was choosing anymore. I was thi
 
 Normal things.
 
-Then Spotify did what Spotify does.
+Then Spotify did what Spotify does. The song came on. *That song.*
 
-The song came on.
-
-*That song.*
-
-For a second, my fingers instinctively moved to skip it.
-
-Then I stopped.
+For a second, my fingers instinctively moved to skip it. Then I stopped.
 
 I let it play.
 
@@ -491,15 +385,9 @@ The road stretched ahead of me. Trees on one side, glimpses of the sea through t
 
 And there it was again.
 
-The same song I'd spent days trying not to hear. The one that had followed me across several towns, into a coffee shop, onto a bus, and somehow across an ocean it had never actually crossed.
+The same song I'd spent days trying not to hear. The one that had followed me across several towns, into a coffee shop, onto a bus, and somehow across an ocean it had never actually crossed. It sounded different. Or maybe I did.
 
-It sounded different.
-
-Or maybe I did.
-
-I thought about skipping it, but I didn't.
-
-So I just kept cycling and let it play.
+I thought about skipping it, but I didn't. So I just kept cycling and let it play.
 
 I still didn't understand every word.
 
